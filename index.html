@@ -28,6 +28,8 @@
    LAYOUT laptop: chapter rail left, module sheet right; phone: chapter strip on top, sheet below, sticky nav at bottom */
 :root{color-scheme:dark;--bg:#0B0B0B;--bar:#000;--ink:#F2EDE4;--body:#CFC8BC;--mute:#8E877C;--gold:#C9A86A;--line:#2A2722;--field:#141311;--fieldb:#3A362F;--ok:#9DBB8A;--err:#E08A73}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+img{max-width:100%}
 html,body{background:var(--bg)}
 body{color:var(--body);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -105,6 +107,12 @@ textarea.sm{min-height:84px}
 .entry .mt{font-size:13px;color:var(--mute)}
 .entry pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Inter,sans-serif;color:var(--body);background:var(--field);border:1px solid var(--line);padding:16px;margin:14px 0 10px}
 .confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+.inst{background:#15130F;border-bottom:1px solid var(--line)}
+.inst .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.inst img{width:40px;height:40px;border-radius:9px;flex:none}
+.inst .tx{flex:1 1 220px;font-size:14px;line-height:1.45;color:var(--body)}
+.inst .tx b{display:block;color:var(--ink);font-size:15px}
+.inst .x{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
 @media(max-width:860px){
 .wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:0}
 nav.rail{position:sticky;top:69px;z-index:4;background:var(--bg);margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-bottom:1px solid var(--line)}
@@ -136,6 +144,13 @@ nav.rail li.on .nm{display:inline}
   <span class="sp"></span>
   <div class="meter"><span><b id="pct">0%</b> respondido</span><span class="track"><i id="bar" style="width:0"></i></span></div>
 </div></header>
+
+<div id="install" class="inst pad" hidden><div class="in">
+  <img src="icon-192.png" alt="">
+  <div class="tx"><b>Instale o app da Momentum</b><span id="instTx"></span></div>
+  <button class="btn gold small" id="instBtn" hidden>Instalar</button>
+  <button class="x" id="instX" aria-label="Fechar aviso">×</button>
+</div></div>
 
 <main id="form" class="wrap pad">
   <nav class="rail" aria-label="Módulos"><ol id="rail"></ol>
@@ -290,6 +305,28 @@ async function sendDb(){
 }
 function waLink(){return "https://wa.me/"+String(CFG.WHATSAPP_NUMERO||"").replace(/\D/g,"")+"?text="+encodeURIComponent(toText())}
 render();
+}
+</script>
+<script>
+{
+const box=document.getElementById("install"),tx=document.getElementById("instTx"),btn=document.getElementById("instBtn");
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let off=false;try{off=localStorage.getItem("mf-inst-off")==="1"}catch(e){}
+const ua=navigator.userAgent;
+const iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const android=/Android/.test(ua);
+const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(ua);
+function show(t,withBtn){if(standalone||off)return;tx.textContent=t;btn.hidden=!withBtn;box.hidden=false}
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;show("Abre em tela cheia, direto do ícone no seu celular.",true)});
+btn.onclick=async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==="accepted")box.hidden=true};
+window.addEventListener("appinstalled",()=>{box.hidden=true});
+document.getElementById("instX").onclick=()=>{box.hidden=true;try{localStorage.setItem("mf-inst-off","1")}catch(e){}};
+if(!standalone&&!off){
+ if(iOS&&inApp)show("Toque no ícone da bússola ou em “Abrir no Safari” e depois em Compartilhar ⬆︎ → Adicionar à Tela de Início.");
+ else if(iOS)show("Toque em Compartilhar ⬆︎ na barra do Safari e depois em “Adicionar à Tela de Início”.");
+ else if(android)setTimeout(()=>{if(!deferred)show(inApp?"Toque nos três pontinhos ⋮ → “Abrir no Chrome” e depois em “Instalar app”.":"Toque nos três pontinhos ⋮ do Chrome e depois em “Instalar app” ou “Adicionar à tela inicial”.")},1500);
+}
 }
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
