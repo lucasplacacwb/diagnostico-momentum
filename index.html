@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dossiê de Diagnóstico | Momentum Films</title>
+<meta name="description" content="Diagnóstico e posicionamento para o seu filme institucional.">
+<meta property="og:title" content="Dossiê de Diagnóstico | Momentum Films">
+<meta property="og:description" content="Responda o diagnóstico do seu filme institucional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, premium and calm: a client briefing filled by business partners
+   IDEA a film production's director's briefing book, letterboxed like a cinema frame
+   PICTURE the questionnaire itself, one module at a time, with a reel of six chapters as progress
+   COLOUR noir #0B0B0B ground, off-white #F2EDE4 ink, body #CFC8BC, gold #C9A86A for the one thing that matters
+   TYPE Cormorant Garamond for titles, Inter for questions and answers
+   LAYOUT laptop: chapter rail left, module sheet right; phone: chapter strip on top, sheet below, sticky nav at bottom */
+:root{color-scheme:dark;--bg:#0B0B0B;--bar:#000;--ink:#F2EDE4;--body:#CFC8BC;--mute:#8E877C;--gold:#C9A86A;--line:#2A2722;--field:#141311;--fieldb:#3A362F;--ok:#9DBB8A;--err:#E08A73}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--body);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--bar);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:6}
+.hd{display:flex;align-items:center;gap:16px;padding-block:14px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.brand{font:600 22px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;color:var(--ink)}
+.hd .sp{flex:1}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.meter b{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.track{width:120px;height:2px;background:var(--line)}
+.track i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.btn{font:500 15px/1 Inter,sans-serif;border:1px solid var(--fieldb);background:transparent;color:var(--ink);padding:13px 18px;border-radius:2px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--gold)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.opt:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#0B0B0B;font-weight:600}
+.btn.gold:hover{background:#d8bb82}
+.btn.small{padding:9px 13px;min-height:36px;font-size:14px}
+.btn[disabled]{opacity:.4;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,4vw,64px);padding-block:clamp(28px,4vw,56px) 120px}
+nav.rail ol{list-style:none;margin:0;padding:0;position:sticky;top:96px}
+nav.rail li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;width:100%;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--mute)}
+nav.rail li button:focus-visible{outline:2px solid var(--gold)}
+nav.rail .no{font:500 18px/1 "Cormorant Garamond",serif;color:var(--mute)}
+nav.rail .nm{font-size:14px;line-height:1.35}
+nav.rail .ct{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav.rail li.on button{color:var(--ink)}
+nav.rail li.on .no{color:var(--gold)}
+nav.rail li.done .ct{color:var(--gold)}
+.intro{font:500 15px/1.6 Inter,sans-serif;color:var(--mute);margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.kick{font-size:14px;color:var(--gold);margin:0 0 10px}
+h1{font:600 clamp(34px,4.4vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;color:var(--ink);margin:0 0 14px}
+.lead{max-width:62ch;margin:0 0 34px;color:var(--body)}
+.q{padding:26px 0;border-top:1px solid var(--line)}
+.q label.t,.q .t{display:block;font:600 17px/1.35 Inter,sans-serif;color:var(--ink);margin:0 0 6px}
+.q .t em{font:500 italic 20px/1 "Cormorant Garamond",serif;color:var(--gold);margin-right:8px}
+.q .h{margin:0 0 14px;color:var(--mute);font-size:15px;max-width:68ch}
+input[type=text],textarea{width:100%;font:16px/1.55 Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--fieldb);border-radius:2px;padding:13px 14px}
+textarea{min-height:120px;resize:vertical}
+textarea.sm{min-height:84px}
+.pillars{display:grid;gap:0;border:1px solid var(--line)}
+.pillars .row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px;padding:16px;border-top:1px solid var(--line)}
+.pillars .row:first-child{border-top:0}
+.pillars .pl{font:600 22px/1.1 "Cormorant Garamond",serif;color:var(--ink)}
+.pillars .pl small{display:block;font:13px/1.4 Inter,sans-serif;color:var(--mute);margin-top:6px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--fieldb);padding:12px 16px;border-radius:2px;cursor:pointer;color:var(--body);min-height:44px;font-size:15px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt::before{content:"";width:14px;height:14px;border:1px solid var(--mute);flex:none}
+.opt.radio::before{border-radius:50%}
+.opt.on{border-color:var(--gold);color:var(--ink)}
+.opt.on::before{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--field)}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.foot .in{max-width:1240px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.foot .sp{flex:1}
+.saved{font-size:13px;color:var(--mute)}
+.rev h2{font:600 26px/1.15 "Cormorant Garamond",serif;color:var(--ink);margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rev section{padding:24px 0;border-top:1px solid var(--line)}
+.rev dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px 24px;margin:14px 0 0}
+.rev dt{color:var(--mute);font-size:14px}
+.rev dd{margin:0;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.rev dd.empty{color:var(--err);font-size:14px}
+.send{border:1px solid var(--gold);padding:clamp(20px,3vw,32px);margin:8px 0 34px;display:grid;gap:16px}
+.send h3{font:600 28px/1.1 "Cormorant Garamond",serif;color:var(--ink);margin:0}
+.send p{margin:0;max-width:64ch}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.msg{font-size:14px;min-height:1.4em}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.panel{max-width:1240px;margin:0 auto;padding-block:32px 120px}
+.entry{border-top:1px solid var(--line);padding:18px 0}
+.entry summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;list-style:none}
+.entry summary::-webkit-details-marker{display:none}
+.entry .co{font:600 24px/1.1 "Cormorant Garamond",serif;color:var(--ink)}
+.entry .mt{font-size:13px;color:var(--mute)}
+.entry pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Inter,sans-serif;color:var(--body);background:var(--field);border:1px solid var(--line);padding:16px;margin:14px 0 10px}
+.confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+@media(max-width:860px){
+.wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:0}
+nav.rail{position:sticky;top:69px;z-index:4;background:var(--bg);margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.rail ol{position:static;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.rail li button{display:flex;gap:6px;padding:14px 10px;border:0;white-space:nowrap;border-bottom:2px solid transparent}
+nav.rail li.on button{border-bottom-color:var(--gold)}
+nav.rail .nm{display:none}
+nav.rail li.on .nm{display:inline}
+.intro{display:none}
+}
+@media(max-width:600px){
+.track{width:70px}
+.pillars .row{grid-template-columns:minmax(0,1fr);gap:10px}
+.rev dl{grid-template-columns:minmax(0,1fr);gap:4px}
+.rev dd{margin-bottom:10px}
+.foot .saved{display:none}
+.hd{padding-block:12px}
+}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<header class="pad"><div class="hd">
+  <span class="brand">MOMENTUM</span>
+  <span class="sp"></span>
+  <div class="meter"><span><b id="pct">0%</b> respondido</span><span class="track"><i id="bar" style="width:0"></i></span></div>
+</div></header>
+
+<main id="form" class="wrap pad">
+  <nav class="rail" aria-label="Módulos"><ol id="rail"></ol>
+    <p class="intro">Não há respostas certas. Escrevam do jeito que falariam numa conversa. As respostas ficam salvas neste aparelho enquanto vocês preenchem.</p>
+  </nav>
+  <div id="sheet"></div>
+</main>
+
+<div class="foot pad" id="foot"><div class="in">
+  <button class="btn" id="prev">Voltar</button>
+  <span class="sp"></span>
+  <span class="saved" id="saved"></span>
+  <button class="btn gold" id="next">Próximo</button>
+</div></div>
+
+<script>
+{
+const MODS=[
+ {k:"Abertura",t:"Dossiê de diagnóstico e posicionamento",lead:"Etapa 01: Filme Institucional e 3 cortes verticais. Como a cobertura do evento de inauguração será ativada no início do próximo ano, este primeiro diagnóstico concentra toda a inteligência estratégica no filme institucional e seus cortes comerciais. Vocês podem preencher aqui ou responder por áudio no WhatsApp.",q:[
+  {id:"empresa",l:"Empresa / marca",ty:"text"},
+  {id:"socios",l:"Sócios participantes",ty:"text"},
+  {id:"cidade",l:"Cidade / região",ty:"text"}]},
+ {k:"Módulo 1",t:"Essência, missão, visão e valores",short:"Essência e valores",q:[
+  {id:"origem",n:"1.1",l:"Origem e propósito real",h:"O que motivou a criação da empresa e qual transformação vocês vieram gerar no mercado imobiliário?",ty:"area"},
+  {ty:"pillars",n:"",l:"Pilares institucionais",h:"Para cada pilar, a definição prática da marca: como se traduz no atendimento e na entrega.",rows:[
+   {id:"missao",l:"Missão",s:"O que fazemos e para quem"},
+   {id:"visao",l:"Visão",s:"Onde queremos chegar"},
+   {id:"valores",l:"Valores inegociáveis",s:"3 a 4 princípios da equipe"}]},
+  {id:"personalidade",n:"1.2",l:"Personalidade e postura da marca",h:"Se a empresa fosse uma pessoa entrando em uma reunião decisiva, quais traços melhor a definem? Podem marcar mais de um.",ty:"multi",o:["Sofisticada e discreta","Moderna e ágil","Acolhedora e consultiva","Técnica e sólida","Ousada e visionária"]}]},
+ {k:"Módulo 2",t:"Diferenciais competitivos e autoridade",short:"Diferenciais",q:[
+  {id:"unicos",n:"2.1",l:"O que torna vocês únicos",h:"Por que um comprador ou proprietário deve escolher vocês e não outra imobiliária da região? O que vocês entregam que a concorrência não faz?",ty:"area"},
+  {id:"metodo",n:"2.2",l:"Método de curadoria e atendimento",h:"Como funciona o trabalho na prática: seleção de carteira, negociação, segurança jurídica, proximidade dos sócios.",ty:"area"},
+  {id:"provas",n:"2.3",l:"Provas de credibilidade e conquistas",h:"Quais experiências da liderança, especialidades de bairro ou perfil de imóvel, ou resultados reforçam a autoridade da empresa?",ty:"area"}]},
+ {k:"Módulo 3",t:"Perfil dos clientes, desejos e expectativas",short:"Clientes",q:[
+  {id:"cliente",n:"3.1",l:"Quem é o cliente ideal",h:"Quem vocês mais desejam atrair agora: compradores, investidores ou proprietários para captação, faixa de ticket e estilo de vida.",ty:"area"},
+  {id:"dores",n:"3.2",l:"Dores, medos e objeções ocultas",h:"Quais as maiores frustrações ou inseguranças que esses clientes enfrentam no mercado antes de conhecer vocês?",ty:"area"},
+  {id:"sentir",n:"3.3",l:"O que o cliente realmente espera sentir",h:"Além do imóvel em si, qual garantia emocional ou prática o cliente busca ao fechar negócio com a equipe?",ty:"area"}]},
+ {k:"Módulo 4",t:"Gostos estéticos, referências e tom de voz",short:"Estética",q:[
+  {id:"refs",n:"4.1",l:"Referências visuais e marcas admiradas",h:"Vídeos, perfis ou marcas (arquitetura, hotelaria, bancos, automóveis ou imobiliário) que vocês admiram pela estética e postura. Podem colar links.",ty:"area"},
+  {id:"ritmo",n:"4.2",l:"Ritmo, atmosfera e linguagem do filme",h:"Qual linha estética mais combina com o gosto dos sócios?",ty:"one",o:["Cinematográfica, elegante e contemplativa","Dinâmica, moderna e enérgica","Direta, executiva e objetiva"]},
+  {id:"vetos",n:"4.3",l:"Zona de vetos",h:"Quais clichês do mercado imobiliário, estilos de edição, músicas ou abordagens vocês não querem de jeito nenhum?",ty:"area"}]},
+ {k:"Módulo 5",t:"Expectativas para o filme e uso estratégico",short:"Objetivo e canais",q:[
+  {id:"objetivo",n:"5.1",l:"Objetivo principal e efeito esperado",h:"Ao terminar de assistir ao filme, qual pensamento ou decisão precisa ficar claro para o cliente?",ty:"area"},
+  {id:"canais",n:"5.2",l:"Canais de veiculação",h:"Onde o filme principal e os 3 cortes verticais serão usados?",ty:"multi",o:["Reuniões com proprietários e clientes","Tráfego pago (Meta / Google Ads)","Instagram / Reels","Site e WhatsApp comercial"]},
+  {id:"cta",n:"",l:"Convite final (CTA)",h:"Qual próximo passo comercial deve encerrar o vídeo?",ty:"area",sm:1}]},
+ {k:"Módulo 6",t:"Insumos práticos para roteiro e captação",short:"Captação",q:[
+  {id:"porta",n:"6.1",l:"Porta-vozes em câmera",h:"Quais sócios vão gravar entrevistas dirigidas?",ty:"text"},
+  {id:"equipe",n:"6.2",l:"Equipe em cenas de apoio",h:"Quantos corretores ou membros participarão de cenas reais de atendimento?",ty:"text"},
+  {id:"locacoes",n:"6.3",l:"Locações e imóveis-vitrine",h:"Indiquem a sede e 2 ou 3 imóveis prontos e autorizados para gravação.",ty:"area",sm:1},
+  {id:"ativos",n:"6.4",l:"Ativos visuais da marca",h:"Marquem o que já foi enviado para a Momentum.",ty:"multi",o:["Logotipo em vetor ou PNG em alta","Paleta de cores e fontes"]},
+  {id:"extra",n:"",l:"Algo mais que devemos saber?",h:"Opcional.",ty:"area",sm:1,opt:1}]}
+];
+const REV=MODS.length;
+const KEY="mf-dossie-v1";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fields=m=>m.q.flatMap(q=>q.ty==="pillars"?q.rows.map(r=>({...r,ty:"area"})):[q]).filter(f=>!f.opt);
+const filled=v=>Array.isArray(v)?v.length>0:!!String(v||"").trim();
+let S={a:{},step:0,did:""};
+try{const raw=localStorage.getItem(KEY);if(raw)S={...S,...JSON.parse(raw)}}catch(e){}
+if(!S.did)S.did="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let saveT;
+function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$("#saved").textContent="Rascunho salvo neste aparelho"}catch(e){}},400)}
+function modCount(m){const fs=fields(m);return [fs.filter(f=>filled(S.a[f.id])).length,fs.length]}
+function total(){let d=0,t=0;MODS.forEach(m=>{const[a,b]=modCount(m);d+=a;t+=b});return Math.round(d/t*100)}
+
+function renderRail(){
+ $("#rail").innerHTML=MODS.map((m,i)=>{const[a,b]=modCount(m);return `<li class="${i===S.step?"on":""} ${a===b?"done":""}"><button data-go="${i}"><span class="no">${i===0?"·":i}</span><span class="nm">${esc(m.short||m.k)}</span><span class="ct">${a}/${b}</span></button></li>`}).join("")+
+ `<li class="${S.step===REV?"on":""}"><button data-go="${REV}"><span class="no">✓</span><span class="nm">Revisar e enviar</span><span class="ct"></span></button></li>`;
+ const p=total();$("#pct").textContent=p+"%";$("#bar").style.width=p+"%";
+}
+function field(f){
+ const v=S.a[f.id];
+ if(f.ty==="text")return `<input type="text" id="f-${f.id}" data-f="${f.id}" value="${esc(v)}">`;
+ if(f.ty==="area")return `<textarea id="f-${f.id}" data-f="${f.id}" class="${f.sm?"sm":""}">${esc(v)}</textarea>`;
+ const sel=Array.isArray(v)?v:(v?[v]:[]);const multi=f.ty==="multi";
+ return `<div class="opts" role="group">${f.o.map((o,j)=>`<label class="opt ${multi?"":"radio"} ${sel.includes(o)?"on":""}"><input type="${multi?"checkbox":"radio"}" name="f-${f.id}" id="f-${f.id}-${j}" data-o="${f.id}" value="${esc(o)}" ${sel.includes(o)?"checked":""}>${esc(o)}</label>`).join("")}</div>`;
+}
+function renderModule(i){
+ const m=MODS[i];
+ return `<p class="kick">${esc(m.k)}${i?` de 6`:""}</p><h1>${esc(m.t)}</h1>${m.lead?`<p class="lead">${esc(m.lead)}</p>`:`<div style="height:20px"></div>`}`+
+ m.q.map(q=>{
+  const head=`<span class="t">${q.n?`<em>${q.n}</em>`:""}${esc(q.l)}</span>${q.h?`<p class="h">${esc(q.h)}</p>`:""}`;
+  if(q.ty==="pillars")return `<div class="q">${head}<div class="pillars">${q.rows.map(r=>`<div class="row"><label class="pl" for="f-${r.id}">${esc(r.l)}<small>${esc(r.s)}</small></label><textarea class="sm" id="f-${r.id}" data-f="${r.id}">${esc(S.a[r.id])}</textarea></div>`).join("")}</div></div>`;
+  return `<div class="q">${q.ty==="text"||q.ty==="area"?head.replace('<span class="t">',`<label class="t" for="f-${q.id}">`).replace("</span>","</label>"):head}${field(q)}</div>`;
+ }).join("");
+}
+function toText(){
+ const L=["DOSSIÊ DE DIAGNÓSTICO & POSICIONAMENTO — Momentum Films","Etapa 01: Filme Institucional + 3 cortes verticais",""];
+ MODS.forEach(m=>{L.push("== "+m.k.toUpperCase()+(m.short?" — "+m.t:"")+" ==");
+  m.q.flatMap(q=>q.ty==="pillars"?q.rows.map(r=>({...r})):[q]).forEach(f=>{const v=S.a[f.id];L.push((f.n?f.n+" ":"")+f.l+":");L.push(filled(v)?(Array.isArray(v)?v.join(", "):String(v).trim()):"(sem resposta)");L.push("")})});
+ return L.join("\n");
+}
+function renderReview(){
+ const missing=MODS.reduce((s,m)=>{const[a,b]=modCount(m);return s+(b-a)},0);
+ return `<p class="kick">Último passo</p><h1>Revisar e enviar</h1>
+ <div class="send"><h3>${missing?`Faltam ${missing} ${missing===1?"resposta":"respostas"}`:"Tudo respondido"}</h3>
+ <p>${missing?"Vocês podem enviar assim mesmo e completar o restante por áudio no WhatsApp.":"Com as respostas e o logotipo em alta resolução, a Momentum Films inicia o Mapa de Narrativa e o Moodboard Visual para validação antes do dia da gravação."}</p>
+ <div class="actions"><button class="btn gold" id="sendDb" ${auto?"":"hidden"}>Enviar para a Momentum</button><a class="btn" id="wa" href="${waLink()}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button class="btn" id="copy">Copiar respostas</button><button class="btn" id="dl" hidden>Baixar .txt</button></div>
+ <p class="msg" id="msg" role="status"></p></div>
+ <div class="rev">${MODS.map((m,i)=>`<section><h2>${esc(m.k)}${m.short?": "+esc(m.short):""}<button class="btn small" data-go="${i}">Editar</button></h2><dl>${m.q.flatMap(q=>q.ty==="pillars"?q.rows:[q]).map(f=>{const v=S.a[f.id];return `<dt>${f.n?f.n+" ":""}${esc(f.l)}</dt>`+(filled(v)?`<dd>${esc(Array.isArray(v)?v.join(", "):String(v).trim())}</dd>`:`<dd class="empty">${f.opt?"Opcional":"Sem resposta"}</dd>`)}).join("")}</dl></section>`).join("")}
+ <section><div class="confirm" id="resetBox"><button class="btn small" id="reset">Começar um novo diagnóstico</button></div></section></div>`;
+}
+function render(){
+ renderRail();
+ $("#sheet").innerHTML=S.step===REV?renderReview():renderModule(S.step);
+ $("#prev").disabled=S.step===0;
+ $("#next").textContent=S.step===REV?"Voltar ao início":S.step===REV-1?"Revisar":"Próximo";
+ if(S.step===REV)$("#dl").hidden=false;
+}
+function go(i){S.step=Math.max(0,Math.min(REV,i));persist();render();window.scrollTo({top:0})}
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){go(+g.dataset.go);return}
+ const id=e.target.id;
+ if(id==="prev")go(S.step-1);
+ if(id==="next")go(S.step===REV?0:S.step+1);
+ if(id==="copy")navigator.clipboard.writeText(toText()).then(()=>say("Respostas copiadas. Colem no WhatsApp ou e-mail.","ok"),()=>say("Não foi possível copiar neste navegador.","err"));
+ if(id==="dl"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([toText()],{type:"text/plain;charset=utf-8"}));a.download="diagnostico-"+(S.a.empresa||"cliente").replace(/[^\wÀ-ú-]+/g,"-").toLowerCase()+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+ if(id==="sendDb")sendDb();
+ if(id==="reset")$("#resetBox").innerHTML=`<span>Apagar as respostas deste aparelho?</span><button class="btn small" id="resetYes">Sim, apagar</button><button class="btn small" id="resetNo">Cancelar</button>`;
+ if(id==="resetNo")render();
+ if(id==="resetYes"){S={a:{},step:0,did:"d"+Date.now().toString(36)};persist();render()}
+});
+document.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.dataset.f){S.a[t.dataset.f]=t.value;persist();renderRail()}
+ if(t.dataset.o){const f=t.dataset.o;
+  if(t.type==="checkbox"){const cur=new Set(Array.isArray(S.a[f])?S.a[f]:[]);t.checked?cur.add(t.value):cur.delete(t.value);S.a[f]=[...cur]}
+  else S.a[f]=t.value;
+  document.querySelectorAll(`[data-o="${f}"]`).forEach(x=>x.parentElement.classList.toggle("on",x.checked));
+  persist();renderRail()}
+});
+function say(t,c){const m=$("#msg");if(m){m.textContent=t;m.className="msg "+(c||"")}}
+
+const CFG=window.MOMENTUM_CONFIG||{};
+let sending=false;
+const auto=!!CFG.WEB3FORMS_KEY;
+async function sendDb(){
+ if(sending)return;sending=true;say("Enviando…");
+ const txt=toText();
+ try{
+  const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:CFG.WEB3FORMS_KEY,subject:"Novo dossiê: "+(S.a.empresa||"cliente")+" ("+total()+"% respondido)",from_name:"App Diagnóstico Momentum",empresa:S.a.empresa||"",socios:S.a.socios||"",message:txt})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success===false)throw new Error("web3forms");
+  if(CFG.CALLMEBOT_PHONE&&CFG.CALLMEBOT_KEY){
+   const aviso="Novo dossiê recebido: "+(S.a.empresa||"cliente")+" — "+(S.a.socios||"")+" ("+total()+"% respondido). Confira seu e-mail.";
+   fetch("https://api.callmebot.com/whatsapp.php?phone="+encodeURIComponent(CFG.CALLMEBOT_PHONE)+"&text="+encodeURIComponent(aviso)+"&apikey="+encodeURIComponent(CFG.CALLMEBOT_KEY),{mode:"no-cors"}).catch(()=>{});
+  }
+  say("Recebido pela Momentum Films. Se alterarem algo, é só enviar de novo.","ok");
+ }catch(e){say("Não conseguimos enviar agora. Usem “Enviar pelo WhatsApp” ou tentem de novo em instantes.","err")}
+ sending=false;
+}
+function waLink(){return "https://wa.me/"+String(CFG.WHATSAPP_NUMERO||"").replace(/\D/g,"")+"?text="+encodeURIComponent(toText())}
+render();
+}
+</script>
+</body>
+</html>
