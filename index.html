@@ -112,7 +112,22 @@ textarea.sm{min-height:84px}
 .inst img{width:40px;height:40px;border-radius:9px;flex:none}
 .inst .tx{flex:1 1 220px;font-size:14px;line-height:1.45;color:var(--body)}
 .inst .tx b{display:block;color:var(--ink);font-size:15px}
-.inst .x{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.inst .x,.guia .x{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.guia{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.82);display:flex;align-items:flex-end;justify-content:center}
+.guia .sh{background:var(--bg);border-top:1px solid var(--gold);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;padding:22px max(20px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));border-radius:14px 14px 0 0}
+.guia .top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.guia h2{font:600 30px/1.1 "Cormorant Garamond",serif;color:var(--ink);margin:0;flex:1}
+.guia .sub{margin:0 0 18px;color:var(--mute);font-size:15px}
+.guia ol{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.guia li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px}
+.guia .n{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font:600 20px/1 "Cormorant Garamond",serif}
+.guia .st{color:var(--ink);font-size:16px;line-height:1.45;align-self:center}
+.guia .st b{color:var(--gold);font-weight:600}
+.guia .shot{grid-column:2;position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+.guia .shot img{display:block;width:100%;height:auto}
+.guia .ring{position:absolute;border:3px solid var(--gold);box-shadow:0 0 0 4px rgba(201,168,106,.25);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(201,168,106,0)}}
+@media(prefers-reduced-motion:reduce){.guia .ring{animation:none}}
 @media(max-width:860px){
 .wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:0}
 nav.rail{position:sticky;top:69px;z-index:4;background:var(--bg);margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-bottom:1px solid var(--line)}
@@ -150,6 +165,13 @@ nav.rail li.on .nm{display:inline}
   <div class="tx"><b>Instale o app da Momentum</b><span id="instTx"></span></div>
   <button class="btn gold small" id="instBtn" hidden>Instalar</button>
   <button class="x" id="instX" aria-label="Fechar aviso">×</button>
+</div></div>
+
+<div id="guia" class="guia" hidden role="dialog" aria-modal="true" aria-labelledby="guiaT"><div class="sh">
+  <div class="top"><h2 id="guiaT">Instalar no iPhone</h2><button class="x" id="guiaX" aria-label="Fechar">×</button></div>
+  <p class="sub" id="guiaSub">Leva 10 segundos. Depois é só abrir pelo ícone da Momentum.</p>
+  <ol id="guiaPassos"></ol>
+  <button class="btn gold" id="guiaOk" style="width:100%;justify-content:center;margin-top:24px">Entendi</button>
 </div></div>
 
 <main id="form" class="wrap pad">
@@ -309,23 +331,48 @@ render();
 </script>
 <script>
 {
-const box=document.getElementById("install"),tx=document.getElementById("instTx"),btn=document.getElementById("instBtn");
+const $i=id=>document.getElementById(id);
+const box=$i("install"),tx=$i("instTx"),btn=$i("instBtn"),guia=$i("guia");
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 let off=false;try{off=localStorage.getItem("mf-inst-off")==="1"}catch(e){}
 const ua=navigator.userAgent;
 const iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const android=/Android/.test(ua);
 const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(ua);
-function show(t,withBtn){if(standalone||off)return;tx.textContent=t;btn.hidden=!withBtn;box.hidden=false}
+const IOS=[
+ {t:"Toque no botão <b>•••</b> no canto de baixo da tela.",img:"instalar/ios-1-menu.jpg",w:900,h:136,r:[79,3,15.6,94],rad:"50%"},
+ {t:"Toque em <b>Compartilhar</b>.",img:"instalar/ios-2-compartilhar.jpg",w:600,h:405,r:[3.5,7,93,25.5],rad:"40px"},
+ {t:"Na fileira de botões, toque em <b>Ver Mais</b>.",img:"instalar/ios-3-ver-mais.jpg",w:900,h:311,r:[75.5,1,22.5,82],rad:"28px"},
+ {t:"Desça a lista e toque em <b>Adicionar à Tela de Início</b>.",img:"instalar/ios-4-adicionar.jpg",w:900,h:342,r:[0.8,67.5,98.4,31],rad:"12px"},
+ {t:"Toque em <b>Adicionar</b> no canto de cima. Pronto: agora abra pelo ícone <b>Momentum</b> na sua tela inicial."}
+];
+const AND=[
+ {t:inApp?"Toque nos três pontinhos <b>⋮</b> e escolha <b>Abrir no Chrome</b>.":"No Chrome, toque nos três pontinhos <b>⋮</b> no canto de cima."},
+ {t:"Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>."},
+ {t:"Confirme em <b>Instalar</b>. Depois abra pelo ícone <b>Momentum</b> na tela inicial."}
+];
+function openGuide(){
+ const steps=iOS?IOS:AND;
+ $i("guiaT").textContent=iOS?"Instalar no iPhone":"Instalar no Android";
+ $i("guiaPassos").innerHTML=steps.map((s,i)=>`<li><span class="n">${i+1}</span><span class="st">${s.t}</span>${s.img?`<div class="shot"><img src="${s.img}" width="${s.w}" height="${s.h}" alt="" loading="lazy"><span class="ring" style="left:${s.r[0]}%;top:${s.r[1]}%;width:${s.r[2]}%;height:${s.r[3]}%;border-radius:${s.rad}"></span></div>`:""}</li>`).join("");
+ guia.hidden=false;document.body.style.overflow="hidden";guia.querySelector(".sh").scrollTop=0;$i("guiaX").focus({preventScroll:true});
+}
+function closeGuide(){guia.hidden=true;document.body.style.overflow=""}
+$i("guiaX").onclick=closeGuide;$i("guiaOk").onclick=closeGuide;
+guia.addEventListener("click",e=>{if(e.target===guia)closeGuide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!guia.hidden)closeGuide()});
+function show(t){if(standalone||off)return;tx.textContent=t;btn.hidden=false;box.hidden=false}
 let deferred=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;show("Abre em tela cheia, direto do ícone no seu celular.",true)});
-btn.onclick=async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==="accepted")box.hidden=true};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;show("Abre em tela cheia, direto do ícone no seu celular.")});
+btn.onclick=async()=>{
+ if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==="accepted")box.hidden=true;return}
+ openGuide();
+};
 window.addEventListener("appinstalled",()=>{box.hidden=true});
-document.getElementById("instX").onclick=()=>{box.hidden=true;try{localStorage.setItem("mf-inst-off","1")}catch(e){}};
+$i("instX").onclick=()=>{box.hidden=true;try{localStorage.setItem("mf-inst-off","1")}catch(e){}};
 if(!standalone&&!off){
- if(iOS&&inApp)show("Toque no ícone da bússola ou em “Abrir no Safari” e depois em Compartilhar ⬆︎ → Adicionar à Tela de Início.");
- else if(iOS)show("Toque em Compartilhar ⬆︎ na barra do Safari e depois em “Adicionar à Tela de Início”.");
- else if(android)setTimeout(()=>{if(!deferred)show(inApp?"Toque nos três pontinhos ⋮ → “Abrir no Chrome” e depois em “Instalar app”.":"Toque nos três pontinhos ⋮ do Chrome e depois em “Instalar app” ou “Adicionar à tela inicial”.")},1500);
+ if(iOS)show("Abre em tela cheia, direto do ícone no seu iPhone. Toque em Instalar para ver como.");
+ else if(android)setTimeout(()=>{if(!deferred)show("Abre em tela cheia, direto do ícone no seu celular. Toque em Instalar para ver como.")},1500);
 }
 }
 </script>
