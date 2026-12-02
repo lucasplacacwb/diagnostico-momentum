@@ -7,6 +7,16 @@
 <meta name="description" content="Diagnóstico e posicionamento para o seu filme institucional.">
 <meta property="og:title" content="Dossiê de Diagnóstico | Momentum Films">
 <meta property="og:description" content="Responda o diagnóstico do seu filme institucional.">
+<meta property="og:image" content="https://lucasplacacwb.github.io/diagnostico-momentum/og-image.png">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Momentum">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +34,7 @@ body{color:var(--body);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip
 header{background:var(--bar);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:6}
 .hd{display:flex;align-items:center;gap:16px;padding-block:14px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
-.brand{font:600 22px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;color:var(--ink)}
+.brand{display:block;height:32px;width:auto}
 .hd .sp{flex:1}
 .meter{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
 .meter b{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
@@ -99,7 +109,10 @@ textarea.sm{min-height:84px}
 .wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:0}
 nav.rail{position:sticky;top:69px;z-index:4;background:var(--bg);margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-bottom:1px solid var(--line)}
 nav.rail ol{position:static;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.rail li button{display:flex;gap:6px;padding:14px 10px;border:0;white-space:nowrap;border-bottom:2px solid transparent}
+nav.rail li{flex:none}
+nav.rail li button{display:flex;align-items:baseline;gap:7px;padding:14px 10px;border:0;white-space:nowrap;border-bottom:2px solid transparent}
+nav.rail li button>*{flex:none}
+nav.rail .ct{font-size:11px;opacity:.8}
 nav.rail li.on button{border-bottom-color:var(--gold)}
 nav.rail .nm{display:none}
 nav.rail li.on .nm{display:inline}
@@ -119,7 +132,7 @@ nav.rail li.on .nm{display:inline}
 </head>
 <body>
 <header class="pad"><div class="hd">
-  <span class="brand">MOMENTUM</span>
+  <img class="brand" src="logo-header.png" alt="Momentum Films" width="132" height="32">
   <span class="sp"></span>
   <div class="meter"><span><b id="pct">0%</b> respondido</span><span class="track"><i id="bar" style="width:0"></i></span></div>
 </div></header>
@@ -279,5 +292,6 @@ function waLink(){return "https://wa.me/"+String(CFG.WHATSAPP_NUMERO||"").replac
 render();
 }
 </script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
